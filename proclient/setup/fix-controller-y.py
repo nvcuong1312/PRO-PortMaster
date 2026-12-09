@@ -4,6 +4,9 @@ Only send_axes' call to up_inject_axes is redirected. A 28-byte trampoline in
 existing RX alignment padding negates val[1] (left Y) and val[5] (hat Y), then
 tail-calls the original function. The pointer and OSK have already consumed
 their axes at this point; no game data or system-wide controller map changes.
+
+For release builds, strip the original first, then apply this patch. Stripping
+the corrected file again would erase its trampoline in RX alignment padding.
 """
 import argparse
 import hashlib
@@ -11,7 +14,8 @@ import json
 from pathlib import Path
 import struct
 
-ORIGINAL_SHA256 = "3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41"
+ORIGINAL_SHA256 = "535eecd12091b345c998954072f264c376ddae4d263dc7438acbeeedeff63e3e"
+UPSTREAM_ORIGINAL_SHA256 = "3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41"
 CALL = 0x331E4
 CAVE = 0x1E18A0
 TARGET = 0xB7CE0
@@ -38,7 +42,7 @@ def trampoline(pc=CAVE, target=TARGET):
 
 
 def patch(original):
-    if hashlib.sha256(original).hexdigest() != ORIGINAL_SHA256:
+    if hashlib.sha256(original).hexdigest() not in (ORIGINAL_SHA256, UPSTREAM_ORIGINAL_SHA256):
         raise ValueError("Unsupported runtime; refusing to patch")
     if original[CALL:CALL + 4] != struct.pack("<I", branch(CALL, TARGET, True)):
         raise ValueError("Unexpected controller call site")
@@ -77,7 +81,7 @@ def main():
     temporary.chmod(0o755)
     temporary.replace(args.runtime)
     record = {
-        "original_sha256": ORIGINAL_SHA256,
+        "original_sha256": hashlib.sha256(original).hexdigest(),
         "patched_sha256": hashlib.sha256(fixed).hexdigest(),
         "controller_axes_negated": ["left_y", "hat_y"],
         "call_offset": hex(CALL), "trampoline_offset": hex(CAVE),

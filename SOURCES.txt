@@ -8,22 +8,34 @@ https://github.com/wild1walker/portmaster-cuphead/releases/tag/2026.11.01.2
 https://github.com/wild1walker/portmaster-cuphead/releases/download/2026.11.01.2/cuphead.zip
 No Cuphead, Unity donor APK, or game/Unity engine data is included in this kit.
 
-ua_host64.original SHA256:
+Upstream ua_host64.original SHA256 (before stripping):
 3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41
 
-ua_host64 SHA256 (PRO controller vertical-axis correction):
-659ce1eba72ac34f42ebcfca62d0960373c1719eb59c70807f7418c820df7cd9
+Bundled ua_host64.original SHA256 (strip --strip-unneeded):
+535eecd12091b345c998954072f264c376ddae4d263dc7438acbeeedeff63e3e
+
+Bundled ua_host64 SHA256 (controller correction applied after stripping):
+3b9f19ad928ce22f0aeb3a7663f21a7da7f6ae1b9a9f1535ce9f1b8e296315d5
+
+Release preparation: run GNU strip --strip-unneeded on the upstream original,
+then use setup/fix-controller-y.py to produce the corrected host from it. Do not
+strip the corrected host again: strip zeros the alignment padding containing
+the controller trampoline. Both distributed binaries omit debug/static symbols.
+All LOAD mappings and payloads of the final corrected host were compared with
+the unstripped corrected host and are identical (apart from ELF section-header
+metadata in the file header); dynamic exports are retained.
 
 The included setup/fix-controller-y.py reproduces the controller correction from
 ua_host64.original. It redirects the controller send_axes call to a short ARM64
 trampoline that negates left Y and hat Y, after pointer/OSK input is consumed.
 Original and patched hashes plus offsets are in proclient/controller-y-fix.json.
-The original executable is retained so recipients can select it in port.env.
+The original executable is retained as a reference for reproducing or reverting
+the controller correction. The launcher always runs ua_host64.
 
 Other additions: firmware-aware PortMaster launcher, standard-library APK manifest
 parser and installer, streamed-music configuration workaround, and log handling.
-The launcher uses PortMaster's control/mod files and preserves the firmware's
-display/audio settings; the muOS defaults are limited to muOS.
+The launcher delegates architecture information, display/audio configuration,
+platform helpers and cleanup to PortMaster; there are no per-CFW branches.
 PortMaster integration reference:
 https://portmaster.games/contribute/porting/packaging/
 No APK file contents are changed. No credentials or device-specific SSH tools included.
@@ -39,3 +51,6 @@ The checksum guard in fix-controller-y.py applies ONLY to the bundled open-sourc
 host executable, never to the user's game APK.
 
 This kit is experimental and is not an official Pokemon Revolution Online release.
+
+AI assistance was used to develop and revise this port kit. Mention this in any
+PortMaster submission PR, and include actual hardware testing results there.

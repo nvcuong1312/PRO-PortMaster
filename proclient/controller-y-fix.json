@@ -1,6 +1,6 @@
 {
-  "original_sha256": "3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41",
-  "patched_sha256": "659ce1eba72ac34f42ebcfca62d0960373c1719eb59c70807f7418c820df7cd9",
+  "original_sha256": "535eecd12091b345c998954072f264c376ddae4d263dc7438acbeeedeff63e3e",
+  "patched_sha256": "3b9f19ad928ce22f0aeb3a7663f21a7da7f6ae1b9a9f1535ce9f1b8e296315d5",
   "controller_axes_negated": [
     "left_y",
     "hat_y"

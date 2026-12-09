@@ -12,7 +12,7 @@ An experimental community port kit for running **Pokemon Revolution Online** on 
 ## Requirements
 
 - An **ARM64 / aarch64 Linux** system with PortMaster, a compatible glibc/C++ runtime, SDL2, and an **EGL / OpenGL ES 3.x** graphics driver. The included host does not run on 32-bit ARM or x86 systems.
-- **Python 3.8 or later**, including the standard `zipfile`/zlib modules. The launcher checks `python3`, then `python`; a custom interpreter can be selected in `proclient/port.env`.
+- **Python 3.8 or later**, available as `python3`, including the standard `zipfile`/zlib modules.
 - Hardware tested on **TrimUI Brick / muOS 2606.0**, with a 1024×768 display and 1 GB of RAM. Launch-script tests cover other firmware environments; gameplay on those devices has not yet been verified.
 - Wi-Fi for signing in and playing online. The initial APK installation does not need to download another runtime.
 - At least **1 GB of free space** is recommended during installation.
@@ -36,7 +36,7 @@ Your card should look like this:
     ├── ua_host64
     ├── ua_host64.original
     ├── proclient.gptk
-    ├── port.env
+    ├── audio.json
     ├── setup/
     ├── licenses/
     └── gamedata/
@@ -77,10 +77,12 @@ A crash during region transitions was traced to `DownloadHandlerAudioClip.get_au
 
 **This workaround has not yet been confirmed to eliminate region-transition crashes.** Other audio settings are retained, and the APK is not patched.
 
-To stop forcing this setting, uncomment the following line in `proclient/port.env`, then change **Stream Music** in the game's options yourself:
+To stop forcing this setting, change `proclient/audio.json` to the following, then change **Stream Music** in the game's options yourself:
 
-```sh
-PROCLIENT_DISABLE_STREAM_MUSIC=0
+```json
+{
+  "disable_stream_music": false
+}
 ```
 
 ## Logs and personal data
@@ -89,9 +91,6 @@ PROCLIENT_DISABLE_STREAM_MUSIC=0
 | --- | --- |
 | `proclient/setup.log` | APK installation messages, including missing or invalid APK errors. |
 | `proclient/log.txt` | Most recent game session. |
-| `proclient/log.prev.txt` | Previous game session. |
-| `proclient/last-crash.log` | Most recently detected native crash. |
-| `proclient/runtime-check.log` | Dynamic-library diagnostics, when `ldd` is available. |
 | `proclient/data/` | The player's settings and personal game data. |
 
 ## Updating the game
@@ -109,3 +108,13 @@ The original kit archive contains no APK, Unity/game libraries extracted from an
 Share the clean kit archive rather than repacking a folder that has already been used to play. After installation, `base.apk`, `lib/`, `android_package.json`, `data/`, and generated logs may contain game content or private information.
 
 Keep the copyright and license notices in [`proclient/licenses/`](proclient/licenses/). See [`SOURCES.txt`](SOURCES.txt) for runtime provenance and included modifications.
+
+## PortMaster integration
+
+The launcher follows the [standard Unity launch template](https://portmaster.games/contribute/porting/script-templates/) for the ARM64 route. PortMaster supplies device information, firmware modules, the controller/exit helper, platform integration, and cleanup. The script calls `pm_finish` after the game exits and uses no private signal traps, system-library scans, firmware-specific audio defaults, or test-only environment switches.
+
+The host and APK libraries are ARM64, so `PORT_32BIT=Y` is not used. This differs from Unity ports that run an ARMv7 Android player.
+
+Both bundled host binaries are stripped of debug/static symbols. Stripping preserves executable sections and dynamic exports; the runtime checksums in `controller-y-fix.json` and `SOURCES.txt` reflect the stripped files. These hashes apply to the host, not to the game APK.
+
+AI assistance was used in developing this port. If submitting it to PortMaster, mention this in the PR and provide real hardware testing results. Passing local script checks is not a guarantee of acceptance or compatibility across all firmware.
