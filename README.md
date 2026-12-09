@@ -11,18 +11,18 @@ An experimental community port kit for running **Pokemon Revolution Online** on 
 
 ## Requirements
 
-- An **ARM64 / aarch64 Linux** system with PortMaster, a compatible glibc/C++ runtime, SDL2, and an **EGL / OpenGL ES 3.x** graphics driver. The included host does not run on 32-bit ARM or x86 systems.
+- An **ARM64 / aarch64 Linux** system with PortMaster, glibc 2.30 or later, a compatible C++ runtime, SDL2, and an **EGL / OpenGL ES 3.x** graphics driver. The included host does not run on 32-bit ARM or x86 systems.
 - **Python 3.8 or later**, available as `python3`, including the standard `zipfile`/zlib modules.
 - Hardware tested on **TrimUI Brick / muOS 2606.0**, with a 1024×768 display and 1 GB of RAM. Launch-script tests cover other firmware environments; gameplay on those devices has not yet been verified.
 - Wi-Fi for signing in and playing online. The initial APK installation does not need to download another runtime.
 - At least **1 GB of free space** is recommended during installation.
-- Your own Pokemon Revolution Online APK with **`arm64-v8a`** libraries from the [official download page](https://pokemonrevolution.net/en/Download). Android Legacy is the build tested so far.
+- Your own Pokemon Revolution Online APK (Android Legacy version) from the [official download page](https://pokemonrevolution.net/en/Download).
 
 ## Installation
 
 1. Copy the complete `proclient` folder into **PortMaster's game-data directory**, `/$directory/ports/`
 2. Put `PROClient.sh` in the firmware's **Ports browser directory**. This is often the same directory as the game data, but some firmware separates the two.
-3. Place **exactly one PRO APK** in `proclient/gamedata/`. Android Legacy is the tested build; any filename is accepted. Do not unpack the APK.
+3. Place **exactly one PRO APK** in `proclient/gamedata/`.
 4. Start **PROClient** from your firmware's Ports browser. On muOS, select **External / Ports** if asked to assign a core.
 
 On the first launch, the installer extracts the APK's own ARM64 libraries and renames the APK to `proclient/base.apk` without modifying its contents. Later launches reuse the installation until an update or repair is needed.

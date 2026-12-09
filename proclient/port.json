@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "name": "proclient.zip",
+  "items": ["PROClient.sh", "proclient"],
+  "items_opt": [],
+  "attr": {
+    "title": "Pokemon Revolution Online",
+    "porter": ["nvcuong1312"],
+    "desc": "Explore the world of Pokemon, collect and train your team, and battle alongside other players in this online RPG.",
+    "desc_md": null,
+    "inst": "Add exactly one official Android APK (Android Legacy version) to proclient/gamedata, then launch the port. Requires Python 3.8+, an EGL/OpenGL ES 3.x driver, an internet connection and a PRO account. The APK is not included. Read README.md for device verification and the region-transition audio workaround.",
+    "inst_md": null,
+    "genres": ["rpg", "adventure"],
+    "image": null,
+    "rtr": false,
+    "exp": false,
+    "runtime": [],
+    "store": [
+      {
+        "name": "Website",
+        "gameurl": "https://pokemonrevolution.net/en/Download",
+        "developerurl": "https://pokemonrevolution.net/"
+      }
+    ],
+    "availability": "free",
+    "reqs": [],
+    "arch": ["aarch64"],
+    "min_glibc": "2.30"
+  }
+}
