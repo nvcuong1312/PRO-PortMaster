@@ -2,8 +2,6 @@
 
 An experimental community port kit for running **Pokemon Revolution Online** on **ARM64 Linux handhelds with PortMaster**. Supply your own Android APK; the kit installs the game using the engine and ARM64 libraries included in that APK.
 
-Kit release: **2026-12-09**. This is not an official Pokemon Revolution Online client or port.
-
 [Buy Me A Coffee](https://ko-fi.com/alcavic)
 
 ## Requirements
