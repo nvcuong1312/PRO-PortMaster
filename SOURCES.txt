@@ -20,8 +20,12 @@ trampoline that negates left Y and hat Y, after pointer/OSK input is consumed.
 Original and patched hashes plus offsets are in proclient/controller-y-fix.json.
 The original executable is retained so recipients can select it in port.env.
 
-Other additions: muOS launcher, standard-library APK manifest parser and installer,
-streamed-music configuration workaround, log handling and Vietnamese instructions.
+Other additions: firmware-aware PortMaster launcher, standard-library APK manifest
+parser and installer, streamed-music configuration workaround, and log handling.
+The launcher uses PortMaster's control/mod files and preserves the firmware's
+display/audio settings; the muOS defaults are limited to muOS.
+PortMaster integration reference:
+https://portmaster.games/contribute/porting/packaging/
 No APK file contents are changed. No credentials or device-specific SSH tools included.
 
 Tested user-supplied legacy APK (NOT distributed; reference only, not enforced):

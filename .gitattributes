@@ -1,0 +1,11 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.env text eol=lf
+*.gptk text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.json text eol=lf
+*.sha256 text eol=lf
+proclient/ua_host64 -text
+proclient/ua_host64.original -text
