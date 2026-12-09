@@ -15,7 +15,7 @@ Kit release: **2026-12-09**. This is not an official Pokemon Revolution Online c
 
 ## Installation
 
-1. Copy the complete `proclient` folder into **PortMaster's game-data directory**, `/$directory/ports/`, using the ROM/card root supplied by `control.txt`.
+1. Copy the complete `proclient` folder into **PortMaster's game-data directory**, `/$directory/ports/`
 2. Put `PROClient.sh` in the firmware's **Ports browser directory**. This is often the same directory as the game data, but some firmware separates the two.
 3. Place **exactly one PRO APK** in `proclient/gamedata/`. Android Legacy is the tested build; any filename is accepted. Do not unpack the APK.
 4. Start **PROClient** from your firmware's Ports browser. On muOS, select **External / Ports** if asked to assign a core.
