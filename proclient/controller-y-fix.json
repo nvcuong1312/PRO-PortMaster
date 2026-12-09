@@ -1,0 +1,10 @@
+{
+  "original_sha256": "3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41",
+  "patched_sha256": "659ce1eba72ac34f42ebcfca62d0960373c1719eb59c70807f7418c820df7cd9",
+  "controller_axes_negated": [
+    "left_y",
+    "hat_y"
+  ],
+  "call_offset": "0x331e4",
+  "trampoline_offset": "0x1e18a0"
+}

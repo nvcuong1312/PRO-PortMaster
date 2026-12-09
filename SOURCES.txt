@@ -1,0 +1,37 @@
+PROClient PortKit - runtime provenance and local changes
+
+Upstream runtime: portmaster-unity (MIT; third-party notices in proclient/licenses/)
+https://github.com/wild1walker/portmaster-unity
+
+Original ARM64 ua_host64 obtained from the cuphead.zip release asset:
+https://github.com/wild1walker/portmaster-cuphead/releases/tag/2026.11.01.2
+https://github.com/wild1walker/portmaster-cuphead/releases/download/2026.11.01.2/cuphead.zip
+No Cuphead, Unity donor APK, or game/Unity engine data is included in this kit.
+
+ua_host64.original SHA256:
+3f5230f5a9ef9c1e5dddd5cb6082305908d196c931df374f319f91e5757d6c41
+
+ua_host64 SHA256 (PRO controller vertical-axis correction):
+659ce1eba72ac34f42ebcfca62d0960373c1719eb59c70807f7418c820df7cd9
+
+The included setup/fix-controller-y.py reproduces the controller correction from
+ua_host64.original. It redirects the controller send_axes call to a short ARM64
+trampoline that negates left Y and hat Y, after pointer/OSK input is consumed.
+Original and patched hashes plus offsets are in proclient/controller-y-fix.json.
+The original executable is retained so recipients can select it in port.env.
+
+Other additions: muOS launcher, standard-library APK manifest parser and installer,
+streamed-music configuration workaround, log handling and Vietnamese instructions.
+No APK file contents are changed. No credentials or device-specific SSH tools included.
+
+Tested user-supplied legacy APK (NOT distributed; reference only, not enforced):
+Package: com.PROTeam.PROClient
+Unity: 2020.3.49f1, ARM64 IL2CPP, metadata 27
+SHA256: 72c90f72940ed21df2747a478b7d0d63d0d79402a9dcc451f744edbfa32d53c5
+Get your own copy from https://pokemonrevolution.net/en/Download.
+The installer pins no game/Unity/metadata version or APK checksum. It uses each
+APK's own ARM64 libraries, including additional native plugins in future APKs.
+The checksum guard in fix-controller-y.py applies ONLY to the bundled open-source
+host executable, never to the user's game APK.
+
+This kit is experimental and is not an official Pokemon Revolution Online release.
