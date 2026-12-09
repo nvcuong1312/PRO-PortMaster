@@ -27,3 +27,15 @@ Button names follow your device's SDL / PortMaster mapping.
 
 Enable Controller Support in the game's settings and turn pointer mode off with Y to use the game's controller input.
 An on-screen keyboard is available when the game requests text input.
+
+## Compile
+
+The included ARM64 host is a prebuilt [portmaster-unity](https://github.com/wild1walker/portmaster-unity) runtime. Its release origin, checksums and local changes are documented in `SOURCES.txt` in the release ZIP. Dependency notices are included in `licenses/`.
+
+To reproduce the controller Y correction from the included, already-stripped `ua_host64.original`, run this from the `proclient` directory:
+
+```sh
+python3 setup/fix-controller-y.py ua_host64
+```
+
+Do not strip the corrected host again: GNU strip removes the executable padding used by the correction. APK setup uses the player's own engine and native libraries, with no hardcoded game-version or APK-hash restriction. AI assistance was used in developing this port.

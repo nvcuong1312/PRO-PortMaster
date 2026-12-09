@@ -4,10 +4,10 @@
     <path>./PROClient.sh</path>
     <name>Pokemon Revolution Online</name>
     <desc>Explore the world of Pokemon, collect and train your team, and battle alongside other players in this online RPG.</desc>
+    <releasedate>20150814T000000</releasedate>
     <developer>PROTeam</developer>
     <publisher>PROTeam</publisher>
     <genre>RPG</genre>
     <image>./proclient/cover.png</image>
-    <thumbnail>./proclient/screenshot.png</thumbnail>
   </game>
 </gameList>
