@@ -6,7 +6,6 @@ Kit release: **2026-12-09**. This is not an official Pokemon Revolution Online c
 
 ## Requirements
 
-- An ARM64 device running muOS, with PortMaster and Python 3.8 or later installed.
 - Tested on **TrimUI Brick / muOS 2606.0**, with a 1024×768 display and 1 GB of RAM. Other devices and firmware have not been verified.
 - Wi-Fi for signing in and playing online. The initial APK installation does not need to download another runtime.
 - At least **1 GB of free space** is recommended during installation.
