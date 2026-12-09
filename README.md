@@ -4,6 +4,8 @@ An experimental community port kit for running **Pokemon Revolution Online** on 
 
 Kit release: **2026-12-09**. This is not an official Pokemon Revolution Online client or port.
 
+[Buy Me A Coffee](https://ko-fi.com/alcavic)
+
 ## Requirements
 
 - An **ARM64 / aarch64 Linux** system with PortMaster, a compatible glibc/C++ runtime, SDL2, and an **EGL / OpenGL ES 3.x** graphics driver. The included host does not run on 32-bit ARM or x86 systems.
@@ -11,7 +13,7 @@ Kit release: **2026-12-09**. This is not an official Pokemon Revolution Online c
 - Hardware tested on **TrimUI Brick / muOS 2606.0**, with a 1024×768 display and 1 GB of RAM. Launch-script tests cover other firmware environments; gameplay on those devices has not yet been verified.
 - Wi-Fi for signing in and playing online. The initial APK installation does not need to download another runtime.
 - At least **1 GB of free space** is recommended during installation.
-- Your own Pokemon Revolution Online APK with **`arm64-v8a`** libraries from the [official download page](https://pokemonrevolution.net/en/Download). Android Legacy is the build tested so far. The installer does not pin the game, Unity, metadata version, or APK checksum.
+- Your own Pokemon Revolution Online APK with **`arm64-v8a`** libraries from the [official download page](https://pokemonrevolution.net/en/Download). Android Legacy is the build tested so far.
 
 ## Installation
 
@@ -50,8 +52,6 @@ Button names follow your device's SDL / PortMaster mapping.
 | --- | --- |
 | D-pad | Move the cursor while pointer mode is enabled. |
 | A | Tap/select at the cursor. Hold A and move the D-pad to drag. |
-| B | Mapped to the right mouse button; the game may ignore this in touch mode. |
-| X | Passed through as a gamepad button; the kit assigns no separate action. |
 | Y | Toggle pointer mode. |
 | Select + Start | Exit to the firmware's frontend. |
 
